@@ -1,0 +1,40 @@
+.navbar-wrap{
+    height: 64px;
+     /* padding: 0 24px; */
+    background-color: #ffffff;
+    font-size: 20px;
+     border-bottom: 1px #E5E7EB solid;
+font-weight: 600;
+display: flex;
+align-items: center;
+justify-content: space-around;
+}
+
+.navbar-logo{
+  /* padding-left: 20px; */
+  font-size: 22px;
+}
+
+.dropdown-btn{
+    width: 250px;
+    border: 1px  #ccc solid;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    align-items: center;
+    position: relative;
+}
+
+.dropdown-btn p{
+    font-size: 14px;
+}
+
+.dropdown-btn img {
+    width: 20px;
+}
+
+.under-dropdown-btn{
+    position: absolute;
+    top: 70px;
+}
