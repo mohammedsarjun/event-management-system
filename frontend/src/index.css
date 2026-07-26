@@ -8,3 +8,11 @@
  
 
 }
+
+html,
+body,
+#root {
+
+  min-height: 100%;
+  background-color: #F9FAFB;
+}

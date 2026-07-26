@@ -1,6 +1,5 @@
 .navbar-wrap{
     height: 64px;
-     /* padding: 0 24px; */
     background-color: #ffffff;
     font-size: 20px;
      border-bottom: 1px #E5E7EB solid;
@@ -11,30 +10,38 @@ justify-content: space-around;
 }
 
 .navbar-logo{
-  /* padding-left: 20px; */
   font-size: 22px;
 }
 
-.dropdown-btn{
-    width: 250px;
-    border: 1px  #ccc solid;
-    border-radius: 8px;
+.add-user{
     display: flex;
-    justify-content: space-between;
+
+}
+
+.add-user input{
+    flex: 7;
+    height: 50px;
+    min-width: 0;
+    border: 0;
+    outline: 0;
     padding: 8px;
-    align-items: center;
-    position: relative;
+    border-bottom: 1px #ccc solid;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
 }
 
-.dropdown-btn p{
-    font-size: 14px;
+.add-user button{
+   flex: 3;
+   background-color: #10B981;
+    height: 50px;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    padding: 8px;
+    border-bottom: 1px #ccc solid;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    color: white;
+    text-align: center;
 }
 
-.dropdown-btn img {
-    width: 20px;
-}
-
-.under-dropdown-btn{
-    position: absolute;
-    top: 70px;
-}

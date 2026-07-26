@@ -5,12 +5,15 @@ import heroImg from './assets/hero.png'
 import './App.css'
 import Navbar from './shared/components/Navbar/Navbar'
 import Dropdown from './ui/Dropdown'
+
+import CreateEventForm from './features/components/CreateEventForm/CreateEventForm'
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
     <Navbar></Navbar>
+    <CreateEventForm></CreateEventForm>
     </>
   )
 }
