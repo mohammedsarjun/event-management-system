@@ -35,7 +35,7 @@ export default function useCreateEventForm() {
       }
     });
 
-    console.log(fieldErrors)
+
 
     setErrors(fieldErrors);
     return { success: false };
