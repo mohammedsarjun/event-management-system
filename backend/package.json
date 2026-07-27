@@ -7,7 +7,8 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "mocha"
+    "test": "mocha",
+    "dev": "nodemon src/server.js"
   },
   "dependencies": {
     "chai": "^6.2.2",
@@ -16,6 +17,7 @@
     "express": "^5.2.1",
     "mocha": "^11.7.6",
     "mongoose": "^9.8.0",
+    "nodemon": "^3.1.14",
     "zod": "^4.4.3"
   }
 }

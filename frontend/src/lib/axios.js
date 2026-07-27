@@ -11,8 +11,6 @@ const axiosInstance = axios.create({
 axiosInstance.interceptors.response.use(
   (response) => response.data,
   (error) => {
-
-    console.log(error.data,error.message )
     const message =
       error.response?.data?.message || error.message || "Something went wrong. Please try again.";
 

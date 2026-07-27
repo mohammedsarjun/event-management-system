@@ -10,7 +10,6 @@ import { env } from "./config/env.js";
 
 const app = express()
 
-console.log(env.FRONTEND_URL)
 app.use(cors({
     origin:env.FRONTEND_URL
 }))

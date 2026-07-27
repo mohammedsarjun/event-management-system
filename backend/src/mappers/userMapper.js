@@ -4,4 +4,10 @@ function toUserEntity(userData) {
   };
 }
 
-export { toUserEntity };
+function toUserResponse(users){
+  return users.map((user)=>({name:user.name}))
+}
+
+export { toUserEntity,toUserResponse };
+
+
