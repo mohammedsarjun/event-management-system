@@ -8,8 +8,8 @@ describe("UserService", () => {
   let userRepository;
   let userService;
   beforeEach(() => {
-      userRepository = new FakeUserRepository();
-      userService = new UserService(userRepository);
+    userRepository = new FakeUserRepository();
+    userService = new UserService(userRepository);
   });
 
   it("should create a user and return the created user", async () => {
@@ -19,7 +19,6 @@ describe("UserService", () => {
   });
 
   it("should throw if username already exists", async () => {
-
     await userRepository.createUser(userFixture);
 
     try {
@@ -30,5 +29,4 @@ describe("UserService", () => {
   });
 
 
-  it("should return all users data")
 });

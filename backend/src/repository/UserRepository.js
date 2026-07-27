@@ -19,6 +19,12 @@ class UserRepository{
     async findByUserName(userName){
         return  this.#model.findOne({name:userName})
     }
+
+    async findByUserId(userIds){
+        return this.#model.find({
+            _id:{$in:userIds}
+        })
+    }
 }
 
 export default UserRepository

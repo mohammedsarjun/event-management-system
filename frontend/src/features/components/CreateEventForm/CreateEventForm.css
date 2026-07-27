@@ -76,3 +76,8 @@
 .create-event-btn:hover{
     background-color: #0D9488;
 }
+
+.disabled {
+    background-color: gray !important
+
+}

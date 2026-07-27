@@ -20,7 +20,7 @@ class UserController {
 
   getUser = asyncHandler(async (req, res) => {
     const users = await this.#userService.getUsers();
-    console.log(users)
+
     res.status(HttpStatus.CREATED).json({
       success: true,
       data:users,

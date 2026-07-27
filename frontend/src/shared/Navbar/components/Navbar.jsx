@@ -2,8 +2,7 @@ import React, { useState } from "react";
 import "./Navbar.css";
 import Lists from "../../../ui/Lists";
 import DropdownMenu from "../../../ui/DropdownMenu";
-import { createUser } from "../../../services/userService";
-import toast from "react-hot-toast";
+import useCreateUser from "../hooks/useCreateUser";
 
 const dropdownData = [
   { value: "Anuj", isActive: true },
@@ -14,7 +13,8 @@ const dropdownData = [
 const Navbar = () => {
   const [isDropdownActive, setIsDropDownActive] = useState(false);
   const [userName, setUserName] = useState();
-  const [isAddUserDisabled,setIsAddUserDisabled]=useState(false)
+  const { createUser, isAddUserDisabled } = useCreateUser();
+
   const handleDropdownClick = () => {
     setIsDropDownActive(isDropdownActive ? false : true);
   };
@@ -23,19 +23,10 @@ const Navbar = () => {
     setIsDropDownActive(false);
   };
 
-  async function handleAddUserSubmit() {
-    try {
-      setIsAddUserDisabled(true)
-      const userData = { name: userName };
-      const response = await createUser(userData);
-      toast.success(response.message)
-    } catch (err) {
-      toast.error(err?.message || "Error Occured")
-    }finally{
-      setIsAddUserDisabled(false)
-      setUserName("")
-    }
-  }
+  const handleAddUserSubmit = async () => {
+    await createUser(userName,setUserName);
+  };
+
   return (
     <div className="navbar-wrap">
       <div className="nav-left">
@@ -62,7 +53,13 @@ const Navbar = () => {
               onChange={(e) => setUserName(e.target.value)}
             />
 
-            <button onClick={handleAddUserSubmit} disabled={isAddUserDisabled} className={`${isAddUserDisabled?"disabled":""}`}>Add User</button>
+            <button
+              onClick={createUser}
+              disabled={isAddUserDisabled}
+              className={`${isAddUserDisabled ? "disabled" : ""}`}
+            >
+              Add User
+            </button>
           </div>
         </DropdownMenu>
       </div>

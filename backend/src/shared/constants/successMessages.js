@@ -1,4 +1,8 @@
 export const USER_SUCCESS= { 
-    CREATED : "User Created Sucessfully",
+    CREATED : "User Created Successfully",
     FETCH_SUCCESS:"User Data Fetched Successfully"
+}
+
+export const EVENT_SUCCESS={
+    CREATED : "Event Created Successfully"
 }

@@ -22,6 +22,8 @@ export default function useCreateEventForm() {
       endTime,
     });
 
+    console.log(profiles)
+
     if (result.success) {
       setErrors({});
       return { success: true, data: result.data };
@@ -48,6 +50,14 @@ export default function useCreateEventForm() {
     }
   }
 
+    const clearError = (field) => {
+    setErrors((prev) => ({
+      ...prev,
+      [field]: "",
+    }));
+  };
+
+
   return {
     title,
     setTitle,
@@ -66,5 +76,6 @@ export default function useCreateEventForm() {
     errors,
     setErrors,
     submit,
+    clearError
   };
 }

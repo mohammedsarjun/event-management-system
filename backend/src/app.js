@@ -5,6 +5,7 @@ import { ROUTE_NOT_FOUND_ERROR_MESSAGE } from "./shared/constants/errorMessages.
 import userRouter from "./routes/userRoutes.js";
 import cors from "cors"
 import { env } from "./config/env.js";
+import eventRouter from "./routes/eventRoutes.js";
 
 
 
@@ -15,6 +16,7 @@ app.use(cors({
 }))
 app.use(express.json())
 app.use("/api/users",userRouter)
+app.use("/api/events",eventRouter)
 
 
 

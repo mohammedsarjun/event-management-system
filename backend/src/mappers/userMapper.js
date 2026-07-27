@@ -5,7 +5,7 @@ function toUserEntity(userData) {
 }
 
 function toUserResponse(users){
-  return users.map((user)=>({name:user.name}))
+  return users.map((user)=>({userId:user._id,name:user.name}))
 }
 
 export { toUserEntity,toUserResponse };

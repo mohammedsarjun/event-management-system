@@ -5,6 +5,9 @@ import Lists from "../../../ui/Lists";
 import Calendar from "../../../ui/Calendar";
 import TimePicker, { formatTime } from "../../../ui/TimePicker";
 import useCreateEventForm from "../../hooks/useCreateEventForm";
+import useCreateEvent from "../../hooks/useCreateEvent";
+import { formatDateForDisplay } from "../../../lib/date";
+import { useCallback } from "react";
 
 const profileOptions = [
   { value: "Sarjun M S" },
@@ -18,15 +21,6 @@ const timezoneOptions = [
   { value: "EST (Eastern Standard Time)" },
   { value: "PST (Pacific Standard Time)" },
 ];
-
-function formatDate(date) {
-  if (!date) return "";
-  return date.toLocaleDateString("default", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
 
 const CreateEventForm = () => {
   const {
@@ -45,10 +39,10 @@ const CreateEventForm = () => {
     endTime,
     setEndTime,
     errors,
-    setErrors,
     submit,
+    clearError,
   } = useCreateEventForm();
-
+  const { create, isSubmitButtonloading } = useCreateEvent();
   const [openField, setOpenField] = useState("");
 
   const toggleField = (field) => {
@@ -60,18 +54,10 @@ const CreateEventForm = () => {
   };
 
   const handleCreateEvent = () => {
-    submit((eventData) => {
-      console.log("event created", eventData);
+    submit(async (eventData) => {
+      await create(eventData);
     });
   };
-
-  const removeError = (field) => {
-    setErrors((prevErrors) => ({
-      ...prevErrors,
-      [field]: "",
-    }));
-  };
-
   return (
     <div className="create-event-form-wrap">
       <h2>Create Event</h2>
@@ -85,7 +71,7 @@ const CreateEventForm = () => {
           value={title}
           maxLength={20}
           onChange={(e) => {
-            removeError("title");
+            clearError("title");
             setTitle(e.target.value);
           }}
         />
@@ -104,7 +90,7 @@ const CreateEventForm = () => {
             data={profileOptions}
             placeholder="Search profile"
             onClick={(item) => {
-              removeError("profiles");
+              clearError("profiles");
               setProfiles?.((prev) =>
                 prev.includes(item.value)
                   ? prev.filter((profile) => profile !== item.value)
@@ -131,7 +117,7 @@ const CreateEventForm = () => {
             data={timezoneOptions}
             placeholder="Search timezone"
             onClick={(item) => {
-              removeError("timezone");
+              clearError("timezone");
               setTimezone(item.value);
               closeField();
             }}
@@ -145,14 +131,14 @@ const CreateEventForm = () => {
         <div className="date-time-row">
           <div className="date-time-col">
             <DropdownMenu
-              title={formatDate(startDate) || "Select date"}
+              title={formatDateForDisplay(startDate) || "Select date"}
               handleDropdownClick={() => toggleField("startDate")}
               isDropdownActive={openField === "startDate"}
               closeDropdown={closeField}
             >
               <Calendar
                 onSelect={(date) => {
-                  removeError("startDate");
+                  clearError("startDate");
                   setStartDate(date);
                   closeField();
                 }}
@@ -172,13 +158,11 @@ const CreateEventForm = () => {
             >
               <TimePicker
                 value={startTime}
-                onChange={(hour,minute,meridiem) => {
-                  setStartTime((prev)=>({...prev,hour,minute,meridiem}));
-                  removeError("startTime");
+                onChange={(hour, minute, meridiem) => {
+                  setStartTime((prev) => ({ ...prev, hour, minute, meridiem }));
+                  clearError("startTime");
                 }}
               />
-
-              
             </DropdownMenu>
             {errors.startTime && (
               <p className="field-error">{errors.startTime}</p>
@@ -192,7 +176,7 @@ const CreateEventForm = () => {
         <div className="date-time-row">
           <div className="date-time-col">
             <DropdownMenu
-              title={formatDate(endDate) || "Select date"}
+              title={formatDateForDisplay(endDate) || "Select date"}
               handleDropdownClick={() => {
                 toggleField("endDate");
               }}
@@ -204,7 +188,7 @@ const CreateEventForm = () => {
                 onSelect={(date) => {
                   setEndDate(date);
                   closeField();
-                  removeError("endDate");
+                  clearError("endDate");
                 }}
               />
             </DropdownMenu>
@@ -220,9 +204,9 @@ const CreateEventForm = () => {
             >
               <TimePicker
                 value={endTime}
-                 onChange={(hour,minute,meridiem) => {
-                  setEndTime((prev)=>({...prev,hour,minute,meridiem}));
-                  removeError("endTime");
+                onChange={(hour, minute, meridiem) => {
+                  setEndTime((prev) => ({ ...prev, hour, minute, meridiem }));
+                  clearError("endTime");
                 }}
               />
             </DropdownMenu>
@@ -231,8 +215,12 @@ const CreateEventForm = () => {
         </div>
       </div>
 
-      <button className="create-event-btn" onClick={handleCreateEvent}>
-        Create Event
+      <button
+        className={`create-event-btn ${isSubmitButtonloading ? "disabled" : ""}`}
+        disabled={isSubmitButtonloading}
+        onClick={handleCreateEvent}
+      >
+        {isSubmitButtonloading ? "Creating..." : "Create Event"}
       </button>
     </div>
   );

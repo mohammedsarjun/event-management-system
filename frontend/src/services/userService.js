@@ -1,4 +1,4 @@
-import { API_ROUTES } from "../lib/authRoutes";
+import { API_ROUTES } from "../lib/apiRoutes";
 import axiosInstance from "../lib/axios";
 
 export function createUser(userData) {

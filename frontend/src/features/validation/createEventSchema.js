@@ -33,7 +33,7 @@ const createEventSchema = z
       .trim()
       .min(1, "Event title is required")
       .max(20, "Event title cannot be more than 20 letters"),
-    profiles: z.array(z.string()).length(1, "Please select a profile"),
+    profiles: z.array(z.string()).min(1, "Please select a profile"),
     timezone: z.string().min(1, "Please select a timezone"),
     startDate: z.date({ error: "Please select a start date" }),
     startTime: timeFieldSchema,
