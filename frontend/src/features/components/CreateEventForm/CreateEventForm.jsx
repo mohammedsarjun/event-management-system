@@ -4,25 +4,26 @@ import DropdownMenu from "../../../ui/DropdownMenu";
 import Lists from "../../../ui/Lists";
 import Calendar from "../../../ui/Calendar";
 import TimePicker, { formatTime } from "../../../ui/TimePicker";
-import useCreateEventForm from "../../hooks/useCreateEventForm";
-import useCreateEvent from "../../hooks/useCreateEvent";
-import { formatDateForDisplay } from "../../../lib/date";
+import useCreateEventForm from "../../hooks/events/useCreateEventForm";
+import useCreateEvent from "../../hooks/events/useCreateEvent";
+import { formatDateForDisplay, getAllTimezones } from "../../../lib/date";
 import { useCallback } from "react";
-
-const profileOptions = [
-  { value: "Sarjun M S" },
-  { value: "Team Account" },
-  { value: "Guest Profile" },
-];
-
-const timezoneOptions = [
-  { value: "IST (India Standard Time)" },
-  { value: "GMT (Greenwich Mean Time)" },
-  { value: "EST (Eastern Standard Time)" },
-  { value: "PST (Pacific Standard Time)" },
-];
+import { useSelector } from "react-redux";
+import { useMemo } from "react";
 
 const CreateEventForm = () => {
+  let reduxUsers = useSelector((state) => state.users.users);
+
+  const users = useMemo(
+    () =>
+      reduxUsers.map(({ userId, name, ...rest }) => ({
+        ...rest,
+        value: name,
+        itemId: userId,
+      })),
+    [reduxUsers],
+  );
+
   const {
     title,
     setTitle,
@@ -41,6 +42,7 @@ const CreateEventForm = () => {
     errors,
     submit,
     clearError,
+    clearForm
   } = useCreateEventForm();
   const { create, isSubmitButtonloading } = useCreateEvent();
   const [openField, setOpenField] = useState("");
@@ -53,9 +55,23 @@ const CreateEventForm = () => {
     setOpenField("");
   };
 
+  const toggleItem = (items, item) => {
+    const exists = items.some((current) => current.itemId === item.itemId);
+
+    return exists
+      ? items.filter((current) => current.itemId !== item.itemId)
+      : [...items, item];
+  };
+
+  const timezones = getAllTimezones()
+
+
+
   const handleCreateEvent = () => {
+       
     submit(async (eventData) => {
-      await create(eventData);
+
+      await create(eventData,clearForm);
     });
   };
   return (
@@ -75,29 +91,24 @@ const CreateEventForm = () => {
             setTitle(e.target.value);
           }}
         />
-        {errors.title && <p className="field-error">{errors.title}</p>}
+        {errors?.title && <p className="field-error">{errors?.title}</p>}
       </div>
 
       <div className="form-field">
         <p className="field-label">Profiles</p>
         <DropdownMenu
-          title={profiles.join(",") || "Select profile"}
+          title={profiles.map((profile)=>profile.value).join(",") || "Select profile"}
           handleDropdownClick={() => toggleField("profiles")}
           isDropdownActive={openField === "profiles"}
           closeDropdown={closeField}
         >
           <Lists
-            data={profileOptions}
+            data={users}
             placeholder="Search profile"
             onClick={(item) => {
               clearError("profiles");
-              setProfiles?.((prev) =>
-                prev.includes(item.value)
-                  ? prev.filter((profile) => profile !== item.value)
-                  : [...prev, item.value],
-              );
-
-              closeField();
+              setProfiles?.((prev) => toggleItem(prev, item));
+        
             }}
             selected={profiles}
           />
@@ -114,13 +125,15 @@ const CreateEventForm = () => {
           closeDropdown={closeField}
         >
           <Lists
-            data={timezoneOptions}
+            data={timezones}
             placeholder="Search timezone"
             onClick={(item) => {
               clearError("timezone");
               setTimezone(item.value);
               closeField();
             }}
+            selected={timezone}
+            
           />
         </DropdownMenu>
         {errors.timezone && <p className="field-error">{errors.timezone}</p>}

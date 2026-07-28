@@ -1,6 +1,7 @@
 export const API_ROUTES = {
   users: {
-    create:"/users"
+    create:"/users",
+    getUsers:"/users"
   },
   event: {
     create:"/events"

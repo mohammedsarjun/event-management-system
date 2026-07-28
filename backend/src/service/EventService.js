@@ -32,22 +32,32 @@ class EventService {
       throw new AppError(EVENT_ERROR.INVALID_TIMEZONE, HttpStatus.BAD_REQUEST);
     }
 
+
     const startsAt = createDateTime(
       startDate,
       startHour,
       startMinute,
       startMeridiem,
     );
+
+    const now = new Date();
+
+    if (startsAt < now) {
+      throw new AppError(
+        EVENT_ERROR.EVENT_CANNOT_START_IN_THE_PAST,
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+
     const endsAt = createDateTime(endDate, endHour, endMinute, endMeridiem);
 
-    if (startDate > endDate) {
+    if (startsAt > endsAt) {
       throw new AppError(
         EVENT_ERROR.EVENT_START_MUST_BE_BEFORE_END,
         HttpStatus.BAD_REQUEST,
       );
     }
 
-  
     const users = await this.#userRepository.findByUserId(participants);
 
     if (users.length != participants.length) {

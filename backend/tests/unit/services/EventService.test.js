@@ -28,23 +28,13 @@ describe("EventSerivce", () => {
   });
 
   it("Should throw when start date is after end date", async () => {
-    try {
-      await eventService.createEvent({
-        ...validEvent,
-        startDate: "2026-09-13",
-        endDate: "2026-09-12",
-      });
-    } catch (err) {
-      expect(err.message).to.equal(EVENT_ERROR.EVENT_START_MUST_BE_BEFORE_END);
-    }
-  });
+        fakeUserRepository.users = [{ _id: "1" }];
 
-  it("Should throw when start date is after end date", async () => {
     try {
       await eventService.createEvent({
         ...validEvent,
-        startDate: "2026-09-13",
-        endDate: "2026-09-12",
+        startDate: "12-09-2027",
+        endDate: "11-09-2027",
       });
     } catch (err) {
       expect(err.message).to.equal(EVENT_ERROR.EVENT_START_MUST_BE_BEFORE_END);
@@ -60,6 +50,19 @@ describe("EventSerivce", () => {
       expect(err.message).to.equal(EVENT_ERROR.INVALID_PARTICIPANTS);
     }
   });
+
+    it("Should throw when start date is in the past", async () => {
+    try {
+      await eventService.createEvent({
+        ...validEvent,
+        startDate: "13-09-2025",
+        endDate: "17-10-2025",
+      });
+    } catch (err) {
+      expect(err.message).to.equal(EVENT_ERROR.EVENT_CANNOT_START_IN_THE_PAST);
+    }
+  });
+
 
 
   it("should create an event successfully", async () => {

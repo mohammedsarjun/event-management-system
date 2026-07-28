@@ -1,11 +1,11 @@
 import toast from "react-hot-toast";
-import { toCreateEventRequest } from "../../mappers/eventMappers";
-import { createEvent } from "../../services/eventService";
+import { toCreateEventRequest } from "../../../mappers/eventMappers";
+import { createEvent } from "../../../services/eventService";
 import { useState } from "react";
 
 export default function useCreateEvent() {
   const [isSubmitButtonloading, setIsSubmitButtonLoading] = useState(false);
-  const create = async (eventData) => {
+  const create = async (eventData,clearForm) => {
     try {
       setIsSubmitButtonLoading(true);
       const request = toCreateEventRequest(eventData);
@@ -15,9 +15,11 @@ export default function useCreateEvent() {
     } catch (err) {
       toast.error(err?.message || "Error Occured");
     } finally {
-      setLoading(false);
+      setIsSubmitButtonLoading(false);
+      clearForm()
     }
   };
 
+  
   return { create, isSubmitButtonloading };
 }

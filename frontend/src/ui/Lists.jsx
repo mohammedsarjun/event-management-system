@@ -6,9 +6,14 @@ const Lists = ({
   onClick,
   onSearch,
   placeholder,
-  selected
+  selected,
+  fallbackData,
 }) => {
   const [search, setSearch] = useState("");
+  const selectedArrayId =
+    typeof selected == "string"
+      ? selected
+      : selected.map((user) => user.itemId);
 
   const handleSearch = (e) => {
     setSearch(e.target.value);
@@ -30,23 +35,29 @@ const Lists = ({
         value={search}
         onChange={handleSearch}
       />
-
-      <ul className="list">
-        {filteredData.map((item, i) => {
-          const isActive = selected && selected.includes(item.value);
-          return (
-            <li
-              key={i}
-              className={`${isActive ? "active" : ""}`}
-              onClick={() => {
-                onClick && onClick(item);
-              }}
-            >
-              {item.value}
-            </li>
-          );
-        })}
-      </ul>
+      {filteredData.length ? (
+        <ul className="list">
+          {filteredData.map((item, i) => {
+            const isActive =
+              selectedArrayId.length && selectedArrayId.includes(item.itemId);
+            return (
+              <li
+                key={i}
+                className={`${isActive ? "active" : ""}`}
+                onClick={() => {
+                  onClick && onClick(item);
+                }}
+              >
+                {item.value}
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p style={{ fontSize: "14px", padding: "10px", textAlign: "center" }}>
+          {fallbackData}
+        </p>
+      )}
     </div>
   );
 };

@@ -60,6 +60,12 @@ const Calendar = ({ onSelect, minDate }) => {
         {cells.map((day, index) => {
           const today = new Date();
 
+          today.setHours(0, 0, 0, 0);
+
+          const currentCellDate = day ? new Date(year, month, day) : null;
+
+          const isPastDate = currentCellDate && currentCellDate < today;
+
           const isToday =
             day === today.getDate() &&
             month === today.getMonth() &&
@@ -74,12 +80,16 @@ const Calendar = ({ onSelect, minDate }) => {
             day &&
             minDate &&
             new Date(year, month, day) <
-              new Date(minDate.getFullYear(), minDate.getMonth(), minDate.getDate());
+              new Date(
+                minDate.getFullYear(),
+                minDate.getMonth(),
+                minDate.getDate(),
+              );
 
           return (
             <div
               key={index}
-              className={`day ${day ? "" : "empty"} ${isToday ? "today" : ""} ${isSelected ? "selected" : ""} ${isBeforeMinDate ? "day-disabled" : ""}`}
+              className={`day ${day ? "" : "empty"} ${isToday ? "today" : ""} ${isSelected ? "selected" : ""} ${(isBeforeMinDate || isPastDate) ? "day-disabled" : ""}`}
               onClick={() => {
                 if (!day || isBeforeMinDate) return;
                 setSelectedDate(

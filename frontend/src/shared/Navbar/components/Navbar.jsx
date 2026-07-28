@@ -1,30 +1,47 @@
-import React, { useState } from "react";
+import React, { useState,useMemo } from "react";
 import "./Navbar.css";
 import Lists from "../../../ui/Lists";
 import DropdownMenu from "../../../ui/DropdownMenu";
 import useCreateUser from "../hooks/useCreateUser";
-
-const dropdownData = [
-  { value: "Anuj", isActive: true },
-  { value: "Alpha" },
-  { value: "Beta" },
-];
+import { useDispatch, useSelector } from "react-redux";
+import { setSelectedUser } from "../../../store/userSlice";
+import { saveSelectedUser } from "../../../../utils/saveSelectedUser";
 
 const Navbar = () => {
   const [isDropdownActive, setIsDropDownActive] = useState(false);
   const [userName, setUserName] = useState();
   const { createUser, isAddUserDisabled } = useCreateUser();
+  let reduxUsers = useSelector((state) => state.users.users);
+  const selectedUserId=useSelector((state)=>state.users.selectedUser)
+  const dispatch = useDispatch();
 
-  const handleDropdownClick = () => {
-    setIsDropDownActive(isDropdownActive ? false : true);
+  const users = useMemo(
+    () =>
+      reduxUsers.map(({ userId, name, ...rest }) => ({
+        ...rest,
+        value: name,
+        itemId: userId,
+      })),
+    [reduxUsers],
+  );
+
+  const selectedUser=users.find((user)=>user.itemId==selectedUserId)
+
+
+  const handleSelectUser = (user) => {
+    saveSelectedUser(user.itemId);
+    dispatch(setSelectedUser(user.itemId));
+    setIsDropDownActive((prev) => !prev);
   };
 
-  const closeDropdown = () => {
-    setIsDropDownActive(false);
-  };
+  const handleDropdownToggle = ()=>{
+    setIsDropDownActive(prev => !prev)
+  }
+
+
 
   const handleAddUserSubmit = async () => {
-    await createUser(userName,setUserName);
+    await createUser(userName, setUserName);
   };
 
   return (
@@ -34,15 +51,17 @@ const Navbar = () => {
       </div>
       <div className="nav-right">
         <DropdownMenu
-          title={"Leo"}
-          handleDropdownClick={handleDropdownClick}
+          title={selectedUser?selectedUser.value:"Select"}
+           handleDropdownClick={handleDropdownToggle}
           isDropdownActive={isDropdownActive}
-          closeDropdown={closeDropdown}
+          closeDropdown={handleDropdownToggle}
         >
           <Lists
-            data={dropdownData}
+            data={users}
             placeholder="Search"
-            onClick={closeDropdown}
+            onClick={handleSelectUser}
+            fallbackData="No User Found"
+            selected={selectedUserId}
           />
           <div className="add-user">
             <input
@@ -54,7 +73,7 @@ const Navbar = () => {
             />
 
             <button
-              onClick={createUser}
+              onClick={handleAddUserSubmit}
               disabled={isAddUserDisabled}
               className={`${isAddUserDisabled ? "disabled" : ""}`}
             >

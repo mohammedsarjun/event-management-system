@@ -1,5 +1,5 @@
 import { useState } from "react";
-import createEventSchema from "../validation/createEventSchema";
+import createEventSchema from "../../validation/createEventSchema";
 
 export default function useCreateEventForm() {
   const [title, setTitle] = useState("");
@@ -22,8 +22,6 @@ export default function useCreateEventForm() {
       endTime,
     });
 
-    console.log(profiles)
-
     if (result.success) {
       setErrors({});
       return { success: true, data: result.data };
@@ -37,25 +35,34 @@ export default function useCreateEventForm() {
       }
     });
 
-
-
     setErrors(fieldErrors);
     return { success: false };
   }
 
   function submit(onValid) {
     const result = validate();
+
     if (result.success) {
       onValid && onValid(result.data);
     }
   }
 
-    const clearError = (field) => {
+  const clearError = (field) => {
     setErrors((prev) => ({
       ...prev,
       [field]: "",
     }));
   };
+
+  function clearForm() {
+    setTitle("")
+    setProfiles([])
+    setTimezone("")
+    setStartDate(null)
+    setStartTime(null)
+    setEndDate(null)
+    setEndTime(null)
+  }
 
 
   return {
@@ -76,6 +83,7 @@ export default function useCreateEventForm() {
     errors,
     setErrors,
     submit,
-    clearError
+    clearError,
+    clearForm
   };
 }
