@@ -1,5 +1,5 @@
 import { toEventEntity, toEventResponse } from "../mappers/eventMapper.js";
-import { EVENT_ERROR } from "../shared/constants/errorMessages.js";
+import { EVENT_ERROR, USER_ERROR } from "../shared/constants/errorMessages.js";
 import { HttpStatus } from "../shared/constants/httpStatus.js";
 import AppError from "../shared/errors/AppError.js";
 import createDateTime from "../utils/createDateTime.js";
@@ -7,7 +7,7 @@ import isValidTimeZone from "../utils/isValidTimeZone.js";
 
 class EventService {
   #eventRepository;
-  #userRepository;
+   #userRepository;
 
   constructor(eventRepository, userRepository) {
     this.#eventRepository = eventRepository;
@@ -76,6 +76,19 @@ class EventService {
     );
 
     return eventResponse;
+  }
+
+  async getEvents(userId){
+
+    const user = await this.#userRepository.findByUserId(userId)
+
+    if(!user.length){
+      throw new AppError(USER_ERROR.INVALID_USER,HttpStatus.BAD_REQUEST)
+    }
+
+    const events = await this.#eventRepository.findByUserId(userId)
+
+    return events
   }
 }
 

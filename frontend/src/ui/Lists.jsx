@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./styles/Lists.css";
 const Lists = ({
-  className,
+className,
   data,
   onClick,
   onSearch,
@@ -10,6 +10,7 @@ const Lists = ({
   fallbackData,
 }) => {
   const [search, setSearch] = useState("");
+   console.log(selected)
   const selectedArrayId =
     typeof selected == "string"
       ? selected

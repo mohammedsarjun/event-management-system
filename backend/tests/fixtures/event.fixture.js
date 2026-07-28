@@ -14,7 +14,7 @@ export const validEvent={
 
 // event.fixture.js
 
-export const eventDocument = {
+export const  eventDocument = {
   _id: "event1",
   title: "Meeting",
   startsAt: new Date(),

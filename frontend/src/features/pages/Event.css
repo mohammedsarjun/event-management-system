@@ -1,0 +1,14 @@
+.container-wrap{
+    width: 95%;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+
+}
+.container{
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+}

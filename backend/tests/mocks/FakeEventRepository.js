@@ -1,14 +1,24 @@
+import { eventDocument } from "../fixtures/event.fixture.js";
+
 export class FakeEventRepository {
-
-    constructor(){
-
-    }
-    
-  createEvent(event) {
-   return event
+  constructor() {
+    this.events = [eventDocument];
   }
 
-   async findByEventId(id) {
+  createEvent(event) {
+    return event;
+  }
+
+  async findByEventId(id) {
     return this.event;
+  }
+
+  async findByUserId(userId) {
+
+    return this.events.find((event) =>
+      event.participants.some((participant) => participant._id == userId),
+    );
+
+    
   }
 }

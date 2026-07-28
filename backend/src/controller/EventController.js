@@ -18,6 +18,17 @@ class EventController {
           message: EVENT_SUCCESS.CREATED,
         });
   });
+
+  getEvents= asyncHandler(async (req,res)=>{
+    const {userId} = req.query
+    const events = await this.#eventService.getEvents(userId)
+
+    res.status(HttpStatus.OK).json({
+          success: true,
+          data:events,
+          message: EVENT_SUCCESS.FETCH_SUCCESS,
+        });
+  })
 }
 
 export default EventController;

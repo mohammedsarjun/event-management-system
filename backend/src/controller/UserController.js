@@ -13,7 +13,7 @@ class UserController {
 
     res.status(HttpStatus.CREATED).json({
       success: true,
-      data:createdUser,
+      data: createdUser,
       message: USER_SUCCESS.CREATED,
     });
   });
@@ -23,7 +23,7 @@ class UserController {
 
     res.status(HttpStatus.CREATED).json({
       success: true,
-      data:users,
+      data: users,
       message: USER_SUCCESS.FETCH_SUCCESS,
     });
   });

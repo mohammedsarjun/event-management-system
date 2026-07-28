@@ -6,9 +6,8 @@ import { createEventSchema } from "../shared/validators/eventValidator.js"
 const eventRouter=Router()
 
 
-eventRouter.post("/",(req,res,next)=>{
-    console.log(req.body)
-    next()
-},validate(createEventSchema),eventController.createEvent)
+eventRouter.post("/",validate(createEventSchema),eventController.createEvent)
+
+eventRouter.get("/",eventController.getEvents)
 
 export default eventRouter

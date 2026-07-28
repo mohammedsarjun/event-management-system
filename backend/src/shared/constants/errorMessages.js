@@ -1,5 +1,6 @@
 export const USER_ERROR = {
   ALREADY_EXIST: "User Already Exist",
+  INVALID_USER:"Selected User is Invalid"
 };
 
 export const EVENT_ERROR = {
