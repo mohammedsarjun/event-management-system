@@ -1,0 +1,24 @@
+.flex{
+    display: flex;
+}
+
+.updated-time-wrap{
+  font-size: 12px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.updated-date {
+  padding-left: 10px;
+}
+
+.update-time  {
+  font-size: 10px;
+  margin-top: 5px;
+  color: gray;
+}
+
+
+.update-time p {
+  padding-left: 4px;
+}

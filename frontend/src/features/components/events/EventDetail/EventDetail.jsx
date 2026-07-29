@@ -34,7 +34,10 @@ const EventDetail = () => {
     });
   }, [events, selectedTimezone]);
 
-  console.log(events)
+  console.log(formattedEvents)
+
+
+
   function toggleDropdown() {
     setIsTimezoneDropdownOpen((prev) => !prev);
   }

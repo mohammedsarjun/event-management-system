@@ -5,7 +5,9 @@ export const API_ROUTES = {
   },
   event: {
     create:"/events",
-    getEvents:(userId)=>`/events?userId=${userId}`
-  }
+    getEvents:(userId)=>`/events?userId=${userId}`,
+    update:(eventId)=>`/events/${eventId}`
+  },
+  
 
 }

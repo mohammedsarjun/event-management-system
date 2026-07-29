@@ -1,5 +1,5 @@
 import { useState } from "react";
-import createEventSchema from "../../validation/createEventSchema";
+import createEventSchema from "../../validation/eventSchema";
 
 export default function useCreateEventForm() {
   const [title, setTitle] = useState("");

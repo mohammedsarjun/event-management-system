@@ -23,6 +23,8 @@ export default function useLoadUsers() {
           localStorage.removeItem("selectedUser");
         }
 
+        console.log(users)
+
         dispatch(setUser(users));
       } catch (err) {
         toast.error(err.message || "Error occurred");

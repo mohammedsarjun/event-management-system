@@ -19,6 +19,10 @@ class EventRepository{
     async findByUserId(userId){
         return this.#model.find({participants:{$in:userId}}).populate("participants")
     }
+
+    async updateEvent(eventId,events){
+        return this.#model.findByIdAndUpdate(eventId,events)
+    }
 }
 
 export default EventRepository

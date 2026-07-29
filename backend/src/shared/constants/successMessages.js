@@ -5,5 +5,6 @@ export const USER_SUCCESS= {
 
 export const EVENT_SUCCESS={
     CREATED : "Event Created Successfully",
-    FETCH_SUCCESS:"Events Data Fetched Successfully"
+    FETCH_SUCCESS:"Events Data Fetched Successfully",
+    UPDATED:"Event Updated Successfullt"
 }

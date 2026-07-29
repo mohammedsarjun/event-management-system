@@ -17,6 +17,7 @@ import useLoadUsers from "./features/hooks/users/userLoadUsers";
 import EventDetail from "./features/components/events/EventDetail/EventDetail";
 import EventPage from "./features/pages/Event";
 import useFetchEvents from "./features/hooks/events/useFetchEvent";
+import EditEventForm from "./features/components/events/EditEventForm/EditEventForm";
 function App() {
   const [count, setCount] = useState(0);
   const dispatch = useDispatch()

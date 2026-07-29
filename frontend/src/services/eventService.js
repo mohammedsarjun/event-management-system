@@ -8,3 +8,8 @@ export function createEvent(eventData) {
 export function fetchEvents(userId){
   return axiosInstance.get(API_ROUTES.event.getEvents(userId))
 }
+
+export function editEvent(eventId,eventData){
+
+  return axiosInstance.patch(API_ROUTES.event.update(eventId),eventData)
+}

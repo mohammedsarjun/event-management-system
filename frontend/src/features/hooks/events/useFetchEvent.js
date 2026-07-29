@@ -15,6 +15,8 @@ export default function useFetchEvents() {
         if (selectedUser) {
           const response = await fetchEventsApi(selectedUser);
           const events = response.data;
+          console.log(events)
+        
           dispatch(setEvents(events));
         }
       } catch (err) {

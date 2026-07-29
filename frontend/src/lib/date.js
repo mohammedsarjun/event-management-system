@@ -19,13 +19,16 @@ export function getAllTimezones() {
 }
 
 export function IsoToTimezone(date, timezone) {
+  // console.log(date);
+  // console.log(timezone);
+  // console.log("beyye");
   let [formattedDate, formattedTime] = formatInTimeZone(
     date,
     timezone,
     "dd-MM-yyyy HH:mm",
   ).split(" ");
 
-  formattedTime=formatTo12Hour(formattedTime)
+  formattedTime = formatTo12Hour(formattedTime);
 
   return { formattedDate, formattedTime };
 }

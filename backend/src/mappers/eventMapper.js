@@ -11,6 +11,7 @@ function toEventEntity(eventData,startsAt,endsAt){
 
 function toEventResponse(event){
   return {
+    _id:event._id,
     title:event.title,
     startsAt:event.startsAt,
     endsAt:event.endsAt,
@@ -18,7 +19,9 @@ function toEventResponse(event){
     participants:event.participants.map((participant)=>({
         name:participant.name,
         participantId:participant._id
-    }))
+    })),
+    createdAt:event.createdAt,
+    updatedAt:event.updatedAt
   }
 }
 

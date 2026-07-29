@@ -1,6 +1,6 @@
 import formatDate from "../lib/date";
 
-export function toCreateEventRequest(formData) {
+export function toEventRequest(formData) {
   return {
     title: formData.title,
     participants: formData.profiles.map((p) => p.itemId),

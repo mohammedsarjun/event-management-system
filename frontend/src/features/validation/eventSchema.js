@@ -26,7 +26,7 @@ const timeFieldSchema = z
   .nullable()
   .refine((time) => time !== null, { message: "Please select a time" });
 
-const createEventSchema = z
+const eventSchema = z
   .object({
     title: z
       .string()
@@ -52,4 +52,4 @@ const createEventSchema = z
     }
   );
 
-export default createEventSchema;
+export default eventSchema;
