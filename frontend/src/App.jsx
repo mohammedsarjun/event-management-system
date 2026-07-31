@@ -6,12 +6,12 @@ import useFetchEvents from "./features/hooks/events/useFetchEvent";
 import AppToaster from "./ui/Toaster";
 import Navbar from "./shared/Navbar/components/Navbar";
 import EventPage from "./features/pages/Event";
+
 function App() {
   const [count, setCount] = useState(0);
   const dispatch = useDispatch();
   useLoadUsers();
   useFetchEvents();
-
   return (
     <>
       <AppToaster />
