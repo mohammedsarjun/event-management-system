@@ -8,7 +8,8 @@
   "main": "index.js",
   "scripts": {
     "test": "mocha",
-    "dev": "nodemon src/server.js"
+    "dev": "nodemon src/server.js",
+    "start":"node src/server.js"
   },
   "dependencies": {
     "chai": "^6.2.2",
