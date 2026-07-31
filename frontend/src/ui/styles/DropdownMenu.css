@@ -1,0 +1,34 @@
+.dropdown-wrap {
+  position: relative;
+}
+
+.dropdown-btn {
+  width: 250px;
+  border: 1px #ccc solid;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  align-items: center;
+  position: relative;
+}
+
+.dropdown-btn p {
+  font-size: 14px;
+}
+
+.dropdown-btn img {
+  width: 20px;
+}
+
+.under-dropdown-btn {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  z-index: 20;
+}
