@@ -27,6 +27,4 @@ describe("UserService", () => {
       expect(err.message).to.equal(USER_ERROR.ALREADY_EXIST);
     }
   });
-
-
 });

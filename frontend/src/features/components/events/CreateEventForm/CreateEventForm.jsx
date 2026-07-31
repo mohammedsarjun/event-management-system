@@ -1,16 +1,13 @@
-import React, { useState } from "react";
+import { useMemo, useState } from "react";
+import { useSelector } from "react-redux";
+import { formatDateForDisplay, getAllTimezones } from "../../../../lib/date";
+import TimePicker, { formatTime } from "../../../../ui/TimePicker";
+import useCreateEvent from "../../../hooks/events/useCreateEvent";
+import useCreateEventForm from "../../../hooks/events/useCreateEventForm";
 import "./CreateEventForm.css";
 import DropdownMenu from "../../../../ui/DropdownMenu";
 import Lists from "../../../../ui/Lists";
 import Calendar from "../../../../ui/Calendar";
-import TimePicker, { formatTime } from "../../../../ui/TimePicker";
-import useCreateEventForm from "../../../hooks/events/useCreateEventForm";
-import useCreateEvent from "../../../hooks/events/useCreateEvent";
-import { formatDateForDisplay, getAllTimezones } from "../../../../lib/date";
-import { useCallback } from "react";
-import { useSelector } from "react-redux";
-import { useMemo } from "react";
-
 const CreateEventForm = () => {
   let reduxUsers = useSelector((state) => state.users.users);
 
@@ -42,7 +39,7 @@ const CreateEventForm = () => {
     errors,
     submit,
     clearError,
-    clearForm
+    clearForm,
   } = useCreateEventForm();
   const { create, isSubmitButtonloading } = useCreateEvent();
   const [openField, setOpenField] = useState("");
@@ -63,15 +60,11 @@ const CreateEventForm = () => {
       : [...items, item];
   };
 
-  const timezones = getAllTimezones()
-
-
+  const timezones = getAllTimezones();
 
   const handleCreateEvent = () => {
-       
     submit(async (eventData) => {
-
-      await create(eventData,clearForm);
+      await create(eventData, clearForm);
     });
   };
   return (
@@ -97,7 +90,10 @@ const CreateEventForm = () => {
       <div className="form-field">
         <p className="field-label">Profiles</p>
         <DropdownMenu
-          title={profiles.map((profile)=>profile.value).join(",") || "Select profile"}
+          title={
+            profiles.map((profile) => profile.value).join(",") ||
+            "Select profile"
+          }
           handleDropdownClick={() => toggleField("profiles")}
           isDropdownActive={openField === "profiles"}
           closeDropdown={closeField}
@@ -108,7 +104,6 @@ const CreateEventForm = () => {
             onClick={(item) => {
               clearError("profiles");
               setProfiles?.((prev) => toggleItem(prev, item));
-        
             }}
             selected={profiles}
           />
@@ -133,7 +128,6 @@ const CreateEventForm = () => {
               closeField();
             }}
             selected={timezone}
-            
           />
         </DropdownMenu>
         {errors.timezone && <p className="field-error">{errors.timezone}</p>}

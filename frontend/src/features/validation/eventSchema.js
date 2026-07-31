@@ -13,7 +13,7 @@ function combineDateAndTime(date, time) {
     date.getMonth(),
     date.getDate(),
     to24Hour(time.hour, time.meridiem),
-    time.minute
+    time.minute,
   );
 }
 
@@ -33,7 +33,9 @@ const eventSchema = z
       .trim()
       .min(1, "Event title is required")
       .max(20, "Event title cannot be more than 20 letters"),
-    profiles: z.array(z.object({value:z.string(),itemId:z.string()})).min(1, "Please select a profile"),
+    profiles: z
+      .array(z.object({ value: z.string(), itemId: z.string() }))
+      .min(1, "Please select a profile"),
     timezone: z.string().min(1, "Please select a timezone"),
     startDate: z.date({ error: "Please select a start date" }),
     startTime: timeFieldSchema,
@@ -49,7 +51,7 @@ const eventSchema = z
     {
       message: "End date & time cannot be before the start date & time",
       path: ["endDate"],
-    }
+    },
   );
 
 export default eventSchema;

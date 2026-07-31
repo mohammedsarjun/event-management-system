@@ -1,5 +1,5 @@
 // hooks/useFetchEvents.js
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchEvents as fetchEventsApi } from "../../../services/eventService";
 import { setEvents } from "../../../store/eventSlice";
@@ -15,8 +15,7 @@ export default function useFetchEvents() {
         if (selectedUser) {
           const response = await fetchEventsApi(selectedUser);
           const events = response.data;
-          console.log(events)
-        
+
           dispatch(setEvents(events));
         }
       } catch (err) {

@@ -1,11 +1,6 @@
-import React from "react";
-import { RxCross2 } from "react-icons/rx";
 import useEditEventForm from "../../../hooks/events/userEditEventForm";
 import "./EditEventForm.css";
 import useEditEvent from "../../../hooks/events/useEditEvent";
-import DropdownMenu from "../../../../ui/DropdownMenu";
-import Lists from "../../../../ui/Lists";
-import Calendar from "../../../../ui/Calendar";
 import TimePicker, { formatTime } from "../../../../ui/TimePicker";
 import { useState } from "react";
 import {
@@ -16,8 +11,10 @@ import {
 import { useSelector } from "react-redux";
 import { useMemo } from "react";
 import { useEffect } from "react";
-
-
+import { RxCross2 } from "react-icons/rx";
+import DropdownMenu from "../../../../ui/DropdownMenu";
+import Lists from "../../../../ui/Lists";
+import Calendar from "../../../../ui/Calendar";
 const EditEventForm = ({ editModalData, toggleModal }) => {
   let reduxUsers = useSelector((state) => state.users.users);
   let selectedUser = useSelector((state) => state.users.selectedUser);
@@ -53,13 +50,9 @@ const EditEventForm = ({ editModalData, toggleModal }) => {
     clearError,
     clearForm,
   } = useEditEventForm();
-
-  useEffect(() => {
-    async function fetchUpdatingEvent() {
-      console.log(String(events))
-      console.log("updatung evebt")
-    }
-  }, [events]);
+  const selectedTimezone = useSelector(
+    (state) => state.events.selectedTimezone,
+  );
 
   const parseTime = (isoString, timezone) => {
     const { formattedTime } = IsoToTimezone(isoString, timezone);
@@ -73,13 +66,15 @@ const EditEventForm = ({ editModalData, toggleModal }) => {
   useEffect(() => {
     if (!editModalData) return;
 
-    const { title, profiles, timezone, startsAt, endsAt } = editModalData;
+    const { title, profiles, startsAt, endsAt } = editModalData;
 
-    const startDate = new Date(startsAt);
-    const endDate = new Date(endsAt);
-
-    startDate.setUTCHours(0, 0, 0, 0);
-    endDate.setUTCHours(0, 0, 0, 0);
+    const startDate = new Date(
+      IsoToTimezone(startsAt, selectedTimezone, true).formattedDate,
+    );
+    const endDate = new Date(
+      IsoToTimezone(endsAt, selectedTimezone, true).formattedDate,
+    );
+    const timezone = selectedTimezone;
 
     setTitle(title);
 
@@ -89,15 +84,9 @@ const EditEventForm = ({ editModalData, toggleModal }) => {
     setStartDate(startDate);
     setEndDate(endDate);
 
-    setStartTime(parseTime(startsAt, timezone));
-    setEndTime(parseTime(endsAt, timezone));
+    setStartTime(parseTime(startsAt, selectedTimezone));
+    setEndTime(parseTime(endsAt, selectedTimezone));
   }, [editModalData]);
-
-  useEffect(() => {
-
-    console.log(events.filter((event)=>event._id==editModalData.eventId))
-    console.log("below events")
-  }, [events]);
 
   const { update, isSubmitButtonloading } = useEditEvent();
   const [openField, setOpenField] = useState("");

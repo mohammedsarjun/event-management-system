@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./styles/Calendar.css";
 import {
   FaRegArrowAltCircleLeft,
@@ -89,7 +89,7 @@ const Calendar = ({ onSelect, minDate }) => {
           return (
             <div
               key={index}
-              className={`day ${day ? "" : "empty"} ${isToday ? "today" : ""} ${isSelected ? "selected" : ""} ${(isBeforeMinDate || isPastDate) ? "day-disabled" : ""}`}
+              className={`day ${day ? "" : "empty"} ${isToday ? "today" : ""} ${isSelected ? "selected" : ""} ${isBeforeMinDate || isPastDate ? "day-disabled" : ""}`}
               onClick={() => {
                 if (!day || isBeforeMinDate) return;
                 setSelectedDate(

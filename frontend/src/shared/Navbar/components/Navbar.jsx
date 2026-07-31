@@ -1,18 +1,18 @@
-import React, { useState,useMemo } from "react";
+import { useState, useMemo } from "react";
 import "./Navbar.css";
-import Lists from "../../../ui/Lists";
-import DropdownMenu from "../../../ui/DropdownMenu";
 import useCreateUser from "../hooks/useCreateUser";
 import { useDispatch, useSelector } from "react-redux";
 import { setSelectedUser } from "../../../store/userSlice";
 import { saveSelectedUser } from "../../../../utils/saveSelectedUser";
-
+import DropdownMenu from "../../../ui/DropdownMenu";
+import List from "../../../ui/Lists";
+import Lists from "../../../ui/Lists";
 const Navbar = () => {
   const [isDropdownActive, setIsDropDownActive] = useState(false);
   const [userName, setUserName] = useState();
   const { createUser, isAddUserDisabled } = useCreateUser();
   let reduxUsers = useSelector((state) => state.users.users);
-  const selectedUserId=useSelector((state)=>state.users.selectedUser)
+  const selectedUserId = useSelector((state) => state.users.selectedUser);
   const dispatch = useDispatch();
 
   const users = useMemo(
@@ -25,8 +25,7 @@ const Navbar = () => {
     [reduxUsers],
   );
 
-  const selectedUser=users.find((user)=>user.itemId==selectedUserId)
-
+  const selectedUser = users.find((user) => user.itemId == selectedUserId);
 
   const handleSelectUser = (user) => {
     saveSelectedUser(user.itemId);
@@ -34,11 +33,9 @@ const Navbar = () => {
     setIsDropDownActive((prev) => !prev);
   };
 
-  const handleDropdownToggle = ()=>{
-    setIsDropDownActive(prev => !prev)
-  }
-
-
+  const handleDropdownToggle = () => {
+    setIsDropDownActive((prev) => !prev);
+  };
 
   const handleAddUserSubmit = async () => {
     await createUser(userName, setUserName);
@@ -51,8 +48,8 @@ const Navbar = () => {
       </div>
       <div className="nav-right">
         <DropdownMenu
-          title={selectedUser?selectedUser.value:"Select"}
-           handleDropdownClick={handleDropdownToggle}
+          title={selectedUser ? selectedUser.value : "Select"}
+          handleDropdownClick={handleDropdownToggle}
           isDropdownActive={isDropdownActive}
           closeDropdown={handleDropdownToggle}
         >

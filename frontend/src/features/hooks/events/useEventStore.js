@@ -6,22 +6,16 @@ export function useEventStore() {
   const selectedUser = useSelector((state) => state.users.selectedUser);
   return {
     addEvent: (event) => {
-
- 
-
       const user = event.participants.find(
-        (participant) => participant.participantId == selectedUser,
+        (participant) => participant._id == selectedUser,
       );
       if (user) {
         dispatch(addEvent(event));
       }
     },
     updateEvent: (event) => {
-      console.log(event)
-      console.log("above dipatch")
-      dispatch(editEvent(event)
-    )
-  },
+      dispatch(editEvent(event));
+    },
     deleteEvent: (id) => dispatch(deleteEventAction(id)),
   };
 }

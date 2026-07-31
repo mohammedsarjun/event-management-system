@@ -1,4 +1,4 @@
-import { toEventEntity, toEventResponse } from "../mappers/eventMapper.js";
+import { toEventEntity } from "../mappers/eventMapper.js";
 import { EVENT_ERROR, USER_ERROR } from "../shared/constants/errorMessages.js";
 import { HttpStatus } from "../shared/constants/httpStatus.js";
 import AppError from "../shared/errors/AppError.js";
@@ -8,10 +8,11 @@ import isValidTimeZone from "../utils/isValidTimeZone.js";
 class EventService {
   #eventRepository;
   #userRepository;
-
-  constructor(eventRepository, userRepository) {
+  #eventLogService;
+  constructor(eventRepository, userRepository, eventLogService) {
     this.#eventRepository = eventRepository;
     this.#userRepository = userRepository;
+    this.#eventLogService = eventLogService;
   }
 
   async createEvent(eventData) {
@@ -28,7 +29,7 @@ class EventService {
       timezone,
     } = eventData;
 
-    if (!isValidTimeZone(timezone)) {
+    if (!isValidTimeZone()) {
       throw new AppError(EVENT_ERROR.INVALID_TIMEZONE, HttpStatus.BAD_REQUEST);
     }
 
@@ -70,8 +71,16 @@ class EventService {
 
     const createdEvent = await this.#eventRepository.createEvent(events);
 
-    const eventResponse = toEventResponse(
-      await this.#eventRepository.findByEventId(createdEvent._id),
+    await this.#eventLogService.createEventLog(
+      createdEvent._id,
+      null,
+      "CREATE",
+      null,
+      createdEvent,
+    );
+
+    const eventResponse = await this.#eventRepository.findByEventId(
+      createdEvent._id,
     );
 
     return eventResponse;
@@ -85,8 +94,6 @@ class EventService {
     }
 
     const events = await this.#eventRepository.findByUserId(userId);
-
-  
 
     return events;
   }
@@ -145,7 +152,7 @@ class EventService {
       );
     }
 
-    console.log(eventData);
+    const beforeEventData = await this.#eventRepository.findByEventId(eventId);
 
     const events = toEventEntity(eventData, startsAt, endsAt);
 
@@ -154,12 +161,19 @@ class EventService {
       events,
     );
 
-    const eventResponse =
-      await this.#eventRepository.findByEventId(updatedEvent._id)
-  
-      console.log(eventResponse.participants)
+    const updatedEventResponse = await this.#eventRepository.findByEventId(
+      updatedEvent._id,
+    );
 
-    return eventResponse;
+    this.#eventLogService.createEventLog(
+      eventId,
+      eventData.userId,
+      "UPDATE",
+      beforeEventData,
+      updatedEventResponse,
+    );
+
+    return updatedEventResponse;
   }
 }
 

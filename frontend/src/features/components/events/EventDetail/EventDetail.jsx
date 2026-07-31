@@ -1,22 +1,29 @@
-import React from "react";
-import DropdownMenu from "../../../../ui/DropdownMenu";
-import EventDetailCard from "../EventDetailCard/EventDetailCard";
+import { useEffect } from "react";
 import "./EventDetail.css";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { getAllTimezones, IsoToTimezone } from "../../../../lib/date";
 import { useState } from "react";
-import Lists from "../../../../ui/Lists";
 import { useMemo } from "react";
+import { setTimezone } from "../../../../store/eventSlice";
+import DropdownMenu from "../../../../ui/DropdownMenu";
+import EventDetailCard from "../EventDetailCard/EventDetailCard";
+import Lists from "../../../../ui/Lists";
 const EventDetail = () => {
   let events = useSelector((state) => state.events.events);
   const timezones = getAllTimezones();
   const [selectedTimezone, setSelectedTimezone] = useState(timezones[0].value);
   const [isTimezoneDropdownOpen, setIsTimezoneDropdownOpen] = useState(false);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(setTimezone(selectedTimezone));
+  }, [selectedTimezone]);
 
   const formattedEvents = useMemo(() => {
     return events.map((event) => {
       const start = IsoToTimezone(event.startsAt, selectedTimezone);
       const end = IsoToTimezone(event.endsAt, selectedTimezone);
+
       const created = IsoToTimezone(event.createdAt, selectedTimezone);
       const updated = IsoToTimezone(event.updatedAt, selectedTimezone);
 
@@ -33,9 +40,6 @@ const EventDetail = () => {
       };
     });
   }, [events, selectedTimezone]);
-
-  console.log(formattedEvents)
-
 
 
   function toggleDropdown() {
@@ -65,8 +69,6 @@ const EventDetail = () => {
         </DropdownMenu>
       </div>
       <EventDetailCard eventDetail={formattedEvents}></EventDetailCard>
-
-      
     </div>
   );
 };

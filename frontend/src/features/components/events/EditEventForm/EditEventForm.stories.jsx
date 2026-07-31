@@ -1,4 +1,3 @@
-import { Provider } from "react-redux";
 import EditEventForm from "./EditEventForm";
 import reduxStore from "../../../../app/store";
 export default {

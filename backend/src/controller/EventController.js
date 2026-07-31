@@ -32,7 +32,7 @@ class EventController {
 
   editEvent = asyncHandler(async (req, res) => {
     const { eventId } = req.params;
-    const event = await this.#eventService.editEvent(eventId,req.body);
+    const event = await this.#eventService.editEvent(eventId, req.body);
 
     res.status(HttpStatus.OK).json({
       success: true,

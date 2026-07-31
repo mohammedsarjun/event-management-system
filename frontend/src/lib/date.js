@@ -18,15 +18,22 @@ export function getAllTimezones() {
   return normalized;
 }
 
-export function IsoToTimezone(date, timezone) {
-  // console.log(date);
-  // console.log(timezone);
-  // console.log("beyye");
-  let [formattedDate, formattedTime] = formatInTimeZone(
-    date,
-    timezone,
-    "dd-MM-yyyy HH:mm",
-  ).split(" ");
+export function IsoToTimezone(date, timezone, reverseDateAndMonth) {
+  let formattedDate = "";
+  let formattedTime = "";
+  if (reverseDateAndMonth) {
+    [formattedDate, formattedTime] = formatInTimeZone(
+      date,
+      timezone,
+      "MM-dd-yyyy HH:mm",
+    ).split(" ");
+  } else {
+    [formattedDate, formattedTime] = formatInTimeZone(
+      date,
+      timezone,
+      "dd-MM-yyyy HH:mm",
+    ).split(" ");
+  }
 
   formattedTime = formatTo12Hour(formattedTime);
 

@@ -4,10 +4,8 @@ function toUserEntity(userData) {
   };
 }
 
-function toUserResponse(users){
-  return users.map((user)=>({userId:user._id,name:user.name}))
+function toUserResponse(users) {
+  return users.map((user) => ({ userId: user._id, name: user.name }));
 }
 
-export { toUserEntity,toUserResponse };
-
-
+export { toUserEntity, toUserResponse };

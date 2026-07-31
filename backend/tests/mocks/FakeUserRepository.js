@@ -15,6 +15,6 @@ export class FakeUserRepository {
   }
 
   async findByUserId(userId) {
-    return this.users
+    return this.users;
   }
 }

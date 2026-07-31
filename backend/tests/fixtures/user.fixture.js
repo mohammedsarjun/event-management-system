@@ -1,3 +1,3 @@
-export const userFixture={
-    name:"Sarjun"
-}
+export const userFixture = {
+  name: "Sarjun",
+};

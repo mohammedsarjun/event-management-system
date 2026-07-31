@@ -14,11 +14,8 @@ export class FakeEventRepository {
   }
 
   async findByUserId(userId) {
-
     return this.events.find((event) =>
       event.participants.some((participant) => participant._id == userId),
     );
-
-    
   }
 }

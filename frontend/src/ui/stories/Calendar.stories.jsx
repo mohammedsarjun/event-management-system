@@ -1,8 +1,8 @@
-import Calendar from "../Calendar"
+import Calendar from "../Calendar";
 
 export default {
-    title:"Ui/Calander",
-    component:Calendar
-}
+  title: "Ui/Calander",
+  component: Calendar,
+};
 
-export const Default={}
+export const Default = {};

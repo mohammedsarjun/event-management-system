@@ -25,10 +25,8 @@ class UserService {
 
   async getUsers() {
     const users = await this.#userRepository.findUser();
-    const usersResponse=toUserResponse(users)
-    return usersResponse
-
-
+    const usersResponse = toUserResponse(users);
+    return usersResponse;
   }
 }
 

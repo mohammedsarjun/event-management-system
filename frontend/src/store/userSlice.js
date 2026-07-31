@@ -22,5 +22,5 @@ const userSlice = createSlice({
   },
 });
 
-export const { setUser, addUser,setSelectedUser } = userSlice.actions;
+export const { setUser, addUser, setSelectedUser } = userSlice.actions;
 export default userSlice.reducer;

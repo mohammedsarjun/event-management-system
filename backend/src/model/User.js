@@ -10,7 +10,7 @@ const UserModel = new Schema(
   { timestamps: true },
 );
 
-UserModel.index({name:1},{unique:true})
+UserModel.index({ name: 1 }, { unique: true });
 
-const user = mongoose.model("users",UserModel)
-export default user
+const user = mongoose.model("users", UserModel);
+export default user;

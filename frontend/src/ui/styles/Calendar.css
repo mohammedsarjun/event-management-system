@@ -18,8 +18,8 @@
 }
 
 .weekdays {
-    padding: 0 8px;
-   margin-bottom: 20px;
+  padding: 0 8px;
+  margin-bottom: 20px;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 10px;
@@ -29,14 +29,14 @@
   font-weight: 500;
   color: #64748b;
   text-align: center;
-   /* text-overflow: ellipsis; */
-   overflow: hidden;
-   white-space: nowrap;
-   min-width: 0;
+  /* text-overflow: ellipsis; */
+  overflow: hidden;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 .days {
-     padding: 0 8px;
+  padding: 0 8px;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 10px;
@@ -45,7 +45,6 @@
 .day {
   box-sizing: border-box;
   aspect-ratio: 1;
-  
 
   border: 1px solid #e5e7eb;
 
@@ -82,25 +81,25 @@
   color: #ffffff;
 }
 
-.empty{
-    border: 0;
+.empty {
+  border: 0;
 }
 @media (max-width: 480px) {
-    .day {
-        font-size: 13px;
-    }
+  .day {
+    font-size: 13px;
+  }
 
-    .weekdays div {
-        font-size: 12px;
-    }
+  .weekdays div {
+    font-size: 12px;
+  }
 }
 
 @media (max-width: 360px) {
-    .day {
-        font-size: 12px;
-    }
+  .day {
+    font-size: 12px;
+  }
 
-    .weekdays div {
-        font-size: 10px;
-    }
+  .weekdays div {
+    font-size: 10px;
+  }
 }

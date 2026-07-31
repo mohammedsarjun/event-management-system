@@ -7,7 +7,10 @@ import {
 import { expect } from "chai";
 import EventService from "../../../src/service/EventService.js";
 import { FakeEventRepository } from "../../mocks/FakeEventRepository.js";
-import { EVENT_ERROR, USER_ERROR } from "../../../src/shared/constants/errorMessages.js";
+import {
+  EVENT_ERROR,
+  USER_ERROR,
+} from "../../../src/shared/constants/errorMessages.js";
 import { FakeUserRepository } from "../../mocks/FakeUserRepository.js";
 describe("EventCreateSerivce", () => {
   let fakeEventRepository;
@@ -114,12 +117,11 @@ describe("Event Fetch Service", () => {
     try {
       eventService.getEvents(invalidUserId);
     } catch (err) {
-      expect(err.message).to.equal(USER_ERROR.INVALID_USER)
+      expect(err.message).to.equal(USER_ERROR.INVALID_USER);
     }
   });
 
-
-   it("should return all events when events exist", async () => {
+  it("should return all events when events exist", async () => {
     fakeUserRepository.users = [
       {
         userId: 1,
@@ -130,11 +132,10 @@ describe("Event Fetch Service", () => {
         name: "Lep",
       },
     ];
-    let validUserId=1
-    
-      const events = await eventService.getEvents(validUserId);
+    let validUserId = 1;
 
-      expect(events).to.deep.equal(eventDocument)
-    
+    const events = await eventService.getEvents(validUserId);
+
+    expect(events).to.deep.equal(eventDocument);
   });
 });

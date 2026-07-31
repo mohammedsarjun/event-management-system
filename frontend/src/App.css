@@ -1,6 +1,6 @@
-.container{
-    display: flex;
-    justify-content: space-between;
-    gap: 10;
-    width: 95%;
+.container {
+  display: flex;
+  justify-content: space-between;
+  gap: 10;
+  width: 95%;
 }

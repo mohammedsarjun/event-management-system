@@ -55,15 +55,14 @@ export default function useCreateEventForm() {
   };
 
   function clearForm() {
-    setTitle("")
-    setProfiles([])
-    setTimezone("")
-    setStartDate(null)
-    setStartTime(null)
-    setEndDate(null)
-    setEndTime(null)
+    setTitle("");
+    setProfiles([]);
+    setTimezone("");
+    setStartDate(null);
+    setStartTime(null);
+    setEndDate(null);
+    setEndTime(null);
   }
-
 
   return {
     title,
@@ -84,6 +83,6 @@ export default function useCreateEventForm() {
     setErrors,
     submit,
     clearError,
-    clearForm
+    clearForm,
   };
 }

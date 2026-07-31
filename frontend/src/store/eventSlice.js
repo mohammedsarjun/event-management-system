@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   events: [],
+  selectedTimezone: null,
 };
 const eventSlice = createSlice({
   name: "eventSlice",
@@ -20,15 +21,17 @@ const eventSlice = createSlice({
       const index = state.events.findIndex(
         (event) => event._id === updatedEvent._id,
       );
-
-      console.log(updatedEvent)
-      console.log(index)
       if (index !== -1) {
         state.events[index] = updatedEvent;
       }
     },
+
+    setTimezone(state, action) {
+      state.selectedTimezone = action.payload;
+    },
   },
 });
 
-export const { setEvents, addEvent,editEvent } = eventSlice.actions;
+export const { setEvents, addEvent, editEvent, setTimezone } =
+  eventSlice.actions;
 export default eventSlice.reducer;

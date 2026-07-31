@@ -1,8 +1,8 @@
 import EventDetail from "./EventDetail";
 
 export default {
-    title:"Component/EventDetail",
-    component:EventDetail
-}
+  title: "Component/EventDetail",
+  component: EventDetail,
+};
 
-export const Default = {}
+export const Default = {};

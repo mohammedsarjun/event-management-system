@@ -42,8 +42,6 @@ export default function useEditEventForm() {
   function submit(onValid) {
     const result = validate();
 
- 
-
     if (result.success) {
       onValid && onValid(result.data);
     }
@@ -57,15 +55,14 @@ export default function useEditEventForm() {
   };
 
   function clearForm() {
-    setTitle("")
-    setProfiles([])
-    setTimezone("")
-    setStartDate(null)
-    setStartTime(null)
-    setEndDate(null)
-    setEndTime(null)
+    setTitle("");
+    setProfiles([]);
+    setTimezone("");
+    setStartDate(null);
+    setStartTime(null);
+    setEndDate(null);
+    setEndTime(null);
   }
-
 
   return {
     title,
@@ -86,6 +83,6 @@ export default function useEditEventForm() {
     setErrors,
     submit,
     clearError,
-    clearForm
+    clearForm,
   };
 }

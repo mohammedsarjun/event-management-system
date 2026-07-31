@@ -1,13 +1,12 @@
-import React from "react";
 import "./EventDetailCard.css";
-import { LuUsers } from "react-icons/lu";
-import { FaCalendarAlt } from "react-icons/fa";
-import { FaClock } from "react-icons/fa";
-import { MdEdit } from "react-icons/md";
-import { TbNotes } from "react-icons/tb";
 import { useState } from "react";
 import { useEffect } from "react";
+import { LuUsers } from "react-icons/lu";
+import { FaCalendarAlt, FaClock } from "react-icons/fa";
+import { MdEdit } from "react-icons/md";
+import { TbNotes } from "react-icons/tb";
 import EditEventForm from "../EditEventForm/EditEventForm";
+import EventLog from "../EventLog/EventLog";
 const EventDetailCard = ({ eventDetail }) => {
   useEffect(() => {
     setCurrentPage(1);
@@ -15,7 +14,8 @@ const EventDetailCard = ({ eventDetail }) => {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editModalData, setEditModalData] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-
+  const [isLogModalOpen, setIsLogModalOpen] = useState(false);
+  const [viewLogEventId, setViewLogEventId] = useState(null);
   const itemsPerPage = 2;
 
   const totalPages = Math.ceil(eventDetail.length / itemsPerPage);
@@ -25,22 +25,16 @@ const EventDetailCard = ({ eventDetail }) => {
     currentPage * itemsPerPage,
   );
 
-  //   const EditEventForm = ({
-  //   eventId,
-  //   title,
-  //   profiles,
-  //   timezone,
-  //   startDate,
-  //   startTime,
-  //   endDate,
-  //   endTime,
-  // })
+  const handleViewLog = (eventDetail) => {
+    setViewLogEventId(eventDetail._id);
+    handleViewLogToggle();
+  };
+
+  const handleViewLogToggle = () => {
+    setIsLogModalOpen((prev) => !prev);
+  };
 
   const handleEditModal = (eventData) => {
-
-    console.log ("Event hadnilgin before setEditModaldata")
-
-    console.log(eventData)
     setEditModalData({
       eventId: eventData._id,
       title: eventData.title,
@@ -51,15 +45,18 @@ const EventDetailCard = ({ eventDetail }) => {
       timezone: eventData.timezone,
       startsAt: eventData.startsAt,
       endsAt: eventData.endsAt,
+      startDate: eventData.startDate,
+      startTime: eventData.startTime,
+      endDate: eventData.endDate,
+      endTime: eventData.endTime,
     });
 
-      setIsEditModalOpen(true)
+    setIsEditModalOpen(true);
   };
 
-  const handleModalToggle = ()=>{
-    setIsEditModalOpen((prev)=>!prev)
-  }
-
+  const handleModalToggle = () => {
+    setIsEditModalOpen((prev) => !prev);
+  };
 
   return (
     <>
@@ -94,7 +91,7 @@ const EventDetailCard = ({ eventDetail }) => {
                     <FaCalendarAlt />
 
                     <div className="event-end-date">
-                      <p>Start {detail.endDate}</p>
+                      <p>End {detail.endDate}</p>
                       <div className="event-start-time flex">
                         <FaClock></FaClock>
                         <p>{detail.endTime}</p>
@@ -127,7 +124,10 @@ const EventDetailCard = ({ eventDetail }) => {
                     <MdEdit></MdEdit>
                     <p>Edit</p>
                   </button>
-                  <button className="log-btn flex">
+                  <button
+                    className="log-btn flex"
+                    onClick={() => handleViewLog(detail)}
+                  >
                     <TbNotes></TbNotes>
                     <p>View Logs</p>
                   </button>
@@ -166,9 +166,18 @@ const EventDetailCard = ({ eventDetail }) => {
         </button>
       </div>
 
-      {isEditModalOpen && <EditEventForm editModalData={editModalData} toggleModal={handleModalToggle}></EditEventForm>}
-      
-      
+      {isEditModalOpen && (
+        <EditEventForm
+          editModalData={editModalData}
+          toggleModal={handleModalToggle}
+        ></EditEventForm>
+      )}
+      {isLogModalOpen && (
+        <EventLog
+          eventId={viewLogEventId}
+          toggleModal={handleViewLogToggle}
+        ></EventLog>
+      )}
     </>
   );
 };

@@ -1,8 +1,7 @@
-
-import CreateEventForm from "./CreateEventForm"
+import CreateEventForm from "./CreateEventForm";
 export default {
-    title:"Component/CreateEventForm",
-    component:CreateEventForm
-}
+  title: "Component/CreateEventForm",
+  component: CreateEventForm,
+};
 
-export const Default = {}
+export const Default = {};

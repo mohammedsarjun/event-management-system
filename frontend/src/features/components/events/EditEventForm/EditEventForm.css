@@ -6,80 +6,79 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-.edit-event-form-wrap h2{
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 20px;
+.edit-event-form-wrap h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
 }
 
-.form-field{
-    margin-bottom: 18px;
+.form-field {
+  margin-bottom: 18px;
 }
 
-.field-label{
-    font-size: 14px;
-    font-weight: 500;
-    color: #374151;
-    margin-bottom: 8px;
+.field-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 8px;
 }
 
-.title-input{
-    width: 100%;
-    height: 44px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 0 12px;
-    font-size: 14px;
-    outline: 0;
-    box-sizing: border-box;
+.title-input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 14px;
+  outline: 0;
+  box-sizing: border-box;
 }
 
-.title-input:focus{
-    border-color: #10B981;
+.title-input:focus {
+  border-color: #10b981;
 }
 
 .form-field .dropdown-btn,
-.form-field .dropdown{
-    width: 100%;
-    box-sizing: border-box;
+.form-field .dropdown {
+  width: 100%;
+  box-sizing: border-box;
 }
 
-.field-error{
-    font-size: 12px;
-    color: #DC2626;
-    margin-top: 6px;
+.field-error {
+  font-size: 12px;
+  color: #dc2626;
+  margin-top: 6px;
 }
 
-.date-time-row{
-    display: flex;
-    gap: 12px;
+.date-time-row {
+  display: flex;
+  gap: 12px;
 }
 
-.date-time-col{
-    flex: 1;
-    min-width: 0;
+.date-time-col {
+  flex: 1;
+  min-width: 0;
 }
 
-.edit-event-btn{
-    width: 100%;
-    height: 46px;
-    background-color: #10B981;
-    color: #FFFFFF;
-    border: 0;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    margin-top: 8px;
+.edit-event-btn {
+  width: 100%;
+  height: 46px;
+  background-color: #10b981;
+  color: #ffffff;
+  border: 0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 8px;
 }
 
-.edit-event-btn:hover{
-    background-color: #0D9488;
+.edit-event-btn:hover {
+  background-color: #0d9488;
 }
 
 .disabled {
-    background-color: gray !important
-
+  background-color: gray !important;
 }
 
 .modal-overlay {
@@ -97,7 +96,6 @@
   z-index: 1000;
 }
 
-
 .modal {
   background: white;
   border-radius: 8px;
@@ -107,5 +105,5 @@
 }
 
 .modal-header {
-    justify-content: space-between;
+  justify-content: space-between;
 }

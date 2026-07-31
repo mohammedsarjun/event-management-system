@@ -1,30 +1,29 @@
-import user from "../model/User.js"
+import user from "../model/User.js";
 
-class UserRepository{
-    #model
+class UserRepository {
+  #model;
 
-    constructor(){
-        this.#model=user
-    }
+  constructor() {
+    this.#model = user;
+  }
 
-    async createUser(userData){
+  async createUser(userData) {
+    return await this.#model.create(userData);
+  }
 
-        return await this.#model.create(userData)
-    }
+  async findUser() {
+    return await this.#model.find();
+  }
 
-    async findUser(){
-        return await this.#model.find()
-    }
+  async findByUserName(userName) {
+    return this.#model.findOne({ name: userName });
+  }
 
-    async findByUserName(userName){
-        return  this.#model.findOne({name:userName})
-    }
-
-    async findByUserId(userIds){
-        return this.#model.find({
-            _id:{$in:userIds}
-        })
-    }
+  async findByUserId(userIds) {
+    return this.#model.find({
+      _id: { $in: userIds },
+    });
+  }
 }
 
-export default UserRepository
+export default UserRepository;

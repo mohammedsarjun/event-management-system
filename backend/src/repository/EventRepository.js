@@ -1,28 +1,28 @@
-import event from "../model/Event.js"
+import event from "../model/Event.js";
 
+class EventRepository {
+  #model;
+  constructor() {
+    this.#model = event;
+  }
 
-class EventRepository{
+  async createEvent(eventData) {
+    return this.#model.create(eventData);
+  }
 
-    #model
-    constructor(){
-        this.#model=event
-    }
+  async findByEventId(eventId) {
+    return this.#model.findById(eventId).populate("participants");
+  }
 
-    async createEvent(eventData){
-        return this.#model.create(eventData)
-    }
+  async findByUserId(userId) {
+    return this.#model
+      .find({ participants: { $in: userId } })
+      .populate("participants");
+  }
 
-    async findByEventId(eventId){
-        return this.#model.findById(eventId).populate("participants")
-    }
-
-    async findByUserId(userId){
-        return this.#model.find({participants:{$in:userId}}).populate("participants")
-    }
-
-    async updateEvent(eventId,events){
-        return this.#model.findByIdAndUpdate(eventId,events)
-    }
+  async updateEvent(eventId, events) {
+    return this.#model.findByIdAndUpdate(eventId, events);
+  }
 }
 
-export default EventRepository
+export default EventRepository;

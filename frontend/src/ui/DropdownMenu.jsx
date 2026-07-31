@@ -1,6 +1,12 @@
-import React, { useEffect, useRef } from "react";
-import "./styles/DropdownMenu.css"
-const DropdownMenu = ({ title, handleDropdownClick, isDropdownActive, children, closeDropdown }) => {
+import { useEffect, useRef } from "react";
+import "./styles/DropdownMenu.css";
+const DropdownMenu = ({
+  title,
+  handleDropdownClick,
+  isDropdownActive,
+  children,
+  closeDropdown,
+}) => {
   const wrapRef = useRef(null);
 
   useEffect(() => {

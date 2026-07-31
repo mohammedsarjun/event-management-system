@@ -3,16 +3,18 @@ import AppError from "../shared/errors/AppError.js";
 
 function validate(schema) {
   return (req, res, next) => {
-    const result=schema.safeParse(req.body)
+    const result = schema.safeParse(req.body);
 
-    if(!result.success){
-        return next(new AppError(result.error.issues[0].message,HttpStatus.BAD_REQUEST))
+    if (!result.success) {
+      return next(
+        new AppError(result.error.issues[0].message, HttpStatus.BAD_REQUEST),
+      );
     }
 
-    req.body=result.data
+    req.body = result.data;
 
-    next()
+    next();
   };
 }
 
-export default validate
+export default validate;

@@ -5,14 +5,11 @@
   padding: 0;
   box-sizing: border-box;
   font-family: "Inter", sans-serif;
- 
-
 }
 
 html,
 body,
 #root {
-
   min-height: 100%;
-  background-color: #F9FAFB;
+  background-color: #f9fafb;
 }
