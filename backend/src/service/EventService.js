@@ -29,7 +29,7 @@ class EventService {
       timezone,
     } = eventData;
 
-    if (!isValidTimeZone()) {
+    if (!isValidTimeZone(timezone)) {
       throw new AppError(EVENT_ERROR.INVALID_TIMEZONE, HttpStatus.BAD_REQUEST);
     }
 
