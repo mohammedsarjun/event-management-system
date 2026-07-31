@@ -7,6 +7,7 @@ import { MdEdit } from "react-icons/md";
 import { TbNotes } from "react-icons/tb";
 import EditEventForm from "../EditEventForm/EditEventForm";
 import EventLog from "../EventLog/EventLog";
+import { useSelector } from "react-redux";
 const EventDetailCard = ({ eventDetail }) => {
   useEffect(() => {
     setCurrentPage(1);
@@ -17,7 +18,7 @@ const EventDetailCard = ({ eventDetail }) => {
   const [isLogModalOpen, setIsLogModalOpen] = useState(false);
   const [viewLogEventId, setViewLogEventId] = useState(null);
   const itemsPerPage = 2;
-
+  const selectedUser= useSelector((state)=>state.users.selectedUser)
   const totalPages = Math.ceil(eventDetail.length / itemsPerPage);
 
   const paginatedEvents = eventDetail.slice(
@@ -139,7 +140,7 @@ const EventDetailCard = ({ eventDetail }) => {
           <>
             {" "}
             <div className="event-card-wrap not-found-wapper">
-              <h1>Events Not Fount</h1>
+              <h1>{selectedUser?"Events Not Fount":"Select User"}</h1>
             </div>
           </>
         )}
