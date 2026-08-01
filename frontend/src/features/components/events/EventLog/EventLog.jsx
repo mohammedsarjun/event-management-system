@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { RxCross2 } from "react-icons/rx";
 import EventLogCard from "../EventLogCard/EventLogCard";
 const EventLog = ({ eventId, toggleModal }) => {
-  const { fetchLogs, logs } = useEventLog();
+  const { fetchLogs, logs, loading } = useEventLog();
 
   useEffect(() => {
     fetchLogs(eventId);
@@ -20,9 +20,13 @@ const EventLog = ({ eventId, toggleModal }) => {
             onClick={toggleModal}
           ></RxCross2>
         </div>
-        {logs?.map((log, i) => (
-          <EventLogCard key={i} log={log}></EventLogCard>
-        ))}
+        {loading ? (
+          <h1 style={{ textAlign: "center" }}>Loading...</h1>
+        ) : logs?.length ? (
+          logs.map((log, i) => <EventLogCard key={i} log={log} />)
+        ) : (
+          <h1 style={{ textAlign: "center" }}>Event Log Not Found</h1>
+        )}
       </div>
     </div>
   );

@@ -9,4 +9,7 @@ export const API_ROUTES = {
     update: (eventId) => `/events/${eventId}`,
     getLogs: (eventId) => `/events/${eventId}/logs`,
   },
+  connection:{
+    checkHealth:"/health"
+  }
 };
