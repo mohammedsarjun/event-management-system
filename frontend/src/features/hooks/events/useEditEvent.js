@@ -19,6 +19,7 @@ export default function useEditEvent() {
       updateEvent(event);
       return response;
     } catch (err) {
+      console.log(err)
       toast.error(err?.message || "Error Occured");
     } finally {
       setIsSubmitButtonLoading(false);

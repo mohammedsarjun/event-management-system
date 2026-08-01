@@ -63,6 +63,7 @@ const CreateEventForm = () => {
   const timezones = getAllTimezones();
 
   const handleCreateEvent = () => {
+    console.log(timezone)
     submit(async (eventData) => {
       await create(eventData, clearForm);
     });
